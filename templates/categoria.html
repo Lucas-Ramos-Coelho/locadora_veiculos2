@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Categoria: {{ categoria.capitalize() }}</title>
+    <link rel="stylesheet" href="../static/style.css">
+</head>
+<body>
+    <header>
+        <a href="{{ url_for('index') }}" class="back-link">← Voltar ao Início</a>
+        
+        <div class="header-top">
+            <div class="logo">AutoRent Pro</div>
+            <div class="header-contact">
+                <a href="tel:+5511999999999" class="contact-item phone">(11) 99999-9999</a>
+                <a href="https://wa.me/5511999999999" class="contact-item whatsapp">WhatsApp</a>
+                <a href="mailto:contato@autorentpro.com" class="contact-item email">contato@autorentpro.com</a>
+            </div>
+        </div>
+        
+        <nav class="menu-superior">
+            <ul>
+                <li><a href="{{ url_for('index') }}">🏠 Início</a></li>
+                <li><a href="#">🚙 Seminovos</a></li>
+                <li><a href="#">📋 Por Assinatura</a></li>
+                <li><a href="{{ url_for('perfil') }}">🤖 IA Personalizada</a></li>
+                <li><a href="#">📞 Contato</a></li>
+            </ul>
+        </nav>
+        
+        <h1>Veículos {{ categoria.capitalize() }}</h1>
+        <p>Explore nossa seleção de veículos {{ categoria }} com preços competitivos</p>
+    </header>
+    <div class="ab-indicator">Grupo: {{ ab_group }}</div>
+    
+    <main>
+        {% if ai_enabled %}
+        <div class="ai-recommendations" style="margin-bottom: 20px;">
+            <h2>🤖 Ordenação Inteligente Ativada</h2>
+            <p>Os veículos abaixo estão ordenados por relevância personalizada baseada no seu perfil</p>
+        </div>
+        {% endif %}
+        
+        <div class="lista-veiculos">
+            {% for veiculo in veiculos %}
+                <div class="veiculo-card">
+                    <div class="veiculo-foto-container">
+                        <img src="{{ url_for('static', filename='img/' + veiculo.foto) }}" alt="Foto do {{ veiculo.nome }}" class="veiculo-foto">
+                        
+                        {% if ab_group == 'B' and veiculo.alta_margem %}
+                            <div class="badge-alta-margem">
+                                MELHOR CUSTO-BENEFÍCIO
+                            </div>
+                        {% endif %}
+                        
+                        {% if ai_enabled and veiculo.ai_score > 0 %}
+                            <div class="ai-sorted-badge">
+                                🤖 {{ (veiculo.ai_confidence)|round|int }}%
+                            </div>
+                        {% endif %}
+                    </div>
+                    
+                    <h3>{{ veiculo.nome }}</h3>
+                    <div class="price">R$ {{ "%.2f"|format(veiculo.valor) }}/dia</div>
+                    <h4>Opcionais:</h4>
+                    <ul>
+                        {% for opcional in veiculo.opcionais %}
+                            <li>{{ opcional }}</li>
+                        {% endfor %}
+                    </ul>
+                    
+                    {% if ai_enabled and veiculo.ai_score > 0 %}
+                    <div class="ai-score-indicator">
+                        🤖 Match: {{ (veiculo.ai_confidence)|round|int }}% - Recomendado pela IA
+                    </div>
+                    {% endif %}
+                    
+                    <a href="{{ url_for('checkout', veiculo_id=veiculo.id) }}" class="btn-alugar">
+                        Alugar
+                    </a>
+                </div>
+            {% endfor %}
+        </div>
+    </main>
+
+    <script>
+        function trackVehicleClick(vehicleId, vehicleName, abGroup, altaMargem) {
+            console.log('Vehicle Click:', {
+                vehicle_id: vehicleId,
+                vehicle_name: vehicleName,
+                ab_group: abGroup,
+                alta_margem: altaMargem,
+                timestamp: new Date().toISOString()
+            });
+        }
+    </script>
+</body>
+</html>

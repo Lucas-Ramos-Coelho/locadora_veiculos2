@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configurar Perfil - IA Personalizada</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <a href="{{ url_for('index') }}" class="back-link">← Voltar</a>
+        <nav class="menu-superior">
+            <ul>
+                <li><a href="{{ url_for('index') }}">Aluguel de Carro</a></li>
+                <li><a href="#">Seminovos</a></li>
+                <li><a href="#">Carros por Assinatura</a></li>
+                <li><a href="{{ url_for('perfil') }}" class="active">🤖 IA Personalizada</a></li>
+            </ul>
+        </nav>
+        <h1>🤖 Configurar Perfil IA</h1>
+        <p>Personalize suas recomendações com Inteligência Artificial</p>
+    </header>
+
+    <main>
+        <div class="ai-profile-container">
+            <div class="ai-info-box">
+                <h2>🧠 Como Funciona Nossa IA</h2>
+                <div class="ai-features">
+                    <div class="ai-feature">
+                        <span class="ai-icon">🎯</span>
+                        <div>
+                            <h3>Recomendações Personalizadas</h3>
+                            <p>Analisa seu perfil e histórico para sugerir veículos ideais</p>
+                        </div>
+                    </div>
+                    <div class="ai-feature">
+                        <span class="ai-icon">📊</span>
+                        <div>
+                            <h3>Ordenação Inteligente</h3>
+                            <p>Os veículos são ordenados por relevância pessoal</p>
+                        </div>
+                    </div>
+                    <div class="ai-feature">
+                        <span class="ai-icon">💡</span>
+                        <div>
+                            <h3>Aprendizado Contínuo</h3>
+                            <p>Melhora as sugestões com base nas suas interações</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <form method="POST" action="{{ url_for('salvar_perfil') }}" class="ai-profile-form">
+                <h2>📝 Conte-nos Sobre Você</h2>
+                
+                <div class="form-section">
+                    <h3>Informações Básicas</h3>
+                    <div class="form-group">
+                        <label for="user_id">ID de Usuário:</label>
+                        <input type="text" id="user_id" name="user_id" value="{{ session.get('user_id', 'user_demo') }}" required>
+                        <small>Identificador único para suas preferências</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="idade">Idade:</label>
+                        <select id="idade" name="idade" required>
+                            <option value="25" {{ 'selected' if session.get('idade') == '25' else '' }}>18-30 anos</option>
+                            <option value="35" {{ 'selected' if session.get('idade') == '35' else '' }}>31-45 anos</option>
+                            <option value="50" {{ 'selected' if session.get('idade') == '50' else '' }}>46-60 anos</option>
+                            <option value="65" {{ 'selected' if session.get('idade') == '65' else '' }}>60+ anos</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3>Preferências de Viagem</h3>
+                    <div class="form-group">
+                        <label for="finalidade">Finalidade Principal:</label>
+                        <select id="finalidade" name="finalidade" required>
+                            <option value="negócios" {{ 'selected' if session.get('finalidade') == 'negócios' else '' }}>🏢 Negócios/Trabalho</option>
+                            <option value="família" {{ 'selected' if session.get('finalidade') == 'família' else '' }}>👨‍👩‍👧‍👦 Família/Passeio</option>
+                            <option value="aventura" {{ 'selected' if session.get('finalidade') == 'aventura' else '' }}>🏔️ Aventura/Trilha</option>
+                            <option value="economia" {{ 'selected' if session.get('finalidade') == 'economia' else '' }}>💰 Economia/Básico</option>
+                            <option value="geral" {{ 'selected' if session.get('finalidade') == 'geral' else '' }}>🚗 Uso Geral</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="orcamento">Orçamento Diário (R$):</label>
+                        <select id="orcamento" name="orcamento" required>
+                            <option value="100" {{ 'selected' if session.get('orcamento') == 100 else '' }}>Até R$ 100</option>
+                            <option value="200" {{ 'selected' if session.get('orcamento') == 200 else '' }}>R$ 100 - R$ 200</option>
+                            <option value="350" {{ 'selected' if session.get('orcamento') == 350 else '' }}>R$ 200 - R$ 350</option>
+                            <option value="500" {{ 'selected' if session.get('orcamento') == 500 else '' }}>Acima de R$ 350</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3>Preferências do Veículo</h3>
+                    <div class="form-group">
+                        <label for="categoria_pref">Categoria Favorita:</label>
+                        <select id="categoria_pref" name="categoria_pref">
+                            <option value="" {{ 'selected' if session.get('categoria_pref') == '' else '' }}>Sem preferência</option>
+                            <option value="compactos" {{ 'selected' if session.get('categoria_pref') == 'compactos' else '' }}>🚙 Compactos</option>
+                            <option value="suvs" {{ 'selected' if session.get('categoria_pref') == 'suvs' else '' }}>🚐 SUVs</option>
+                            <option value="esportivos" {{ 'selected' if session.get('categoria_pref') == 'esportivos' else '' }}>🏎️ Esportivos</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="economia_pref">Prioridade de Economia:</label>
+                        <select id="economia_pref" name="economia_pref">
+                            <option value="alta" {{ 'selected' if session.get('economia_pref') == 'alta' else '' }}>⛽ Alta - Consumo é prioridade</option>
+                            <option value="média" {{ 'selected' if session.get('economia_pref') == 'média' else '' }}>🔄 Média - Equilibrio</option>
+                            <option value="baixa" {{ 'selected' if session.get('economia_pref') == 'baixa' else '' }}>🚀 Baixa - Performance primeiro</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="conforto_pref">Nível de Conforto:</label>
+                        <select id="conforto_pref" name="conforto_pref">
+                            <option value="básico" {{ 'selected' if session.get('conforto_pref') == 'básico' else '' }}>🛣️ Básico - Funcional</option>
+                            <option value="médio" {{ 'selected' if session.get('conforto_pref') == 'médio' else '' }}>🚗 Médio - Confortável</option>
+                            <option value="alto" {{ 'selected' if session.get('conforto_pref') == 'alto' else '' }}>✨ Alto - Luxuoso</option>
+                            <option value="premium" {{ 'selected' if session.get('conforto_pref') == 'premium' else '' }}>💎 Premium - Top de linha</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn-salvar-perfil">
+                        🤖 Ativar IA Personalizada
+                    </button>
+                </div>
+            </form>
+
+            <div class="ai-privacy">
+                <h3>🔒 Privacidade e Dados</h3>
+                <p>Seus dados são usados exclusivamente para personalizar recomendações. 
+                Não compartilhamos informações pessoais com terceiros.</p>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        document.querySelectorAll('select').forEach(select => {
+            select.addEventListener('change', updatePreview);
+        });
+
+        function updatePreview() {
+            const finalidade = document.getElementById('finalidade').value;
+            const orcamento = document.getElementById('orcamento').value;
+            
+            let preview = '🎯 IA irá recomendar: ';
+            
+            if (finalidade === 'negócios') {
+                preview += 'SUVs e carros executivos com alto conforto';
+            } else if (finalidade === 'família') {
+                preview += 'SUVs espaçosos ideais para famílias';
+            } else if (finalidade === 'aventura') {
+                preview += 'SUVs robustos para trilhas e aventuras';
+            } else if (finalidade === 'economia') {
+                preview += 'Compactos econômicos com menor custo';
+            } else {
+                preview += 'Veículos variados baseados no seu perfil';
+            }
+            
+            console.log(preview);
+        }
+    </script>
+</body>
+</html>

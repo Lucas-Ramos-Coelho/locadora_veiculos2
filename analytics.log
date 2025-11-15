@@ -1,0 +1,12 @@
+2025-11-10T16:47:11.547402 - vehicle_click: {"vehicle_id": 3, "vehicle_name": "Jeep Renegade", "ab_group": "A", "alta_margem": true, "timestamp": "2025-11-10T16:47:11.546409"}
+2025-11-10T16:47:13.085982 - conversion: {"vehicle_id": 3, "vehicle_name": "Jeep Renegade", "ab_group": "A", "alta_margem": true, "valor": 150.0, "timestamp": "2025-11-10T16:47:13.084980"}
+2025-11-10T16:52:05.637427 - vehicle_click: {"vehicle_id": 3, "vehicle_name": "Jeep Renegade", "ab_group": "B", "alta_margem": true, "timestamp": "2025-11-10T16:52:05.637427"}
+2025-11-10T16:52:06.536894 - conversion: {"vehicle_id": 3, "vehicle_name": "Jeep Renegade", "ab_group": "B", "alta_margem": true, "valor": 150.0, "timestamp": "2025-11-10T16:52:06.536894"}
+2025-11-10T17:19:41.293382 - vehicle_click: {"vehicle_id": 3, "vehicle_name": "Jeep Renegade", "ab_group": "B", "alta_margem": true, "timestamp": "2025-11-10T17:19:41.292367"}
+2025-11-10T17:21:35.792794 - vehicle_click: {"vehicle_id": 5, "vehicle_name": "Ford Mustang", "ab_group": "B", "alta_margem": true, "timestamp": "2025-11-10T17:21:35.791385"}
+2025-11-10T17:22:53.952326 - vehicle_click: {"vehicle_id": 4, "vehicle_name": "Nissan Kicks", "ab_group": "B", "alta_margem": false, "timestamp": "2025-11-10T17:22:53.951314"}
+2025-11-10T17:22:55.827773 - conversion: {"vehicle_id": 4, "vehicle_name": "Nissan Kicks", "ab_group": "B", "alta_margem": false, "valor": 140.0, "timestamp": "2025-11-10T17:22:55.827773"}
+2025-11-10T17:22:59.942952 - vehicle_click: {"vehicle_id": 3, "vehicle_name": "Jeep Renegade", "ab_group": "B", "alta_margem": true, "timestamp": "2025-11-10T17:22:59.941961"}
+2025-11-10T17:23:00.747104 - conversion: {"vehicle_id": 3, "vehicle_name": "Jeep Renegade", "ab_group": "B", "alta_margem": true, "valor": 150.0, "timestamp": "2025-11-10T17:23:00.747104"}
+2025-11-10T17:23:33.583660 - vehicle_click: {"vehicle_id": 3, "vehicle_name": "Jeep Renegade", "ab_group": "B", "alta_margem": true, "timestamp": "2025-11-10T17:23:33.583660"}
+2025-11-10T17:29:37.052997 - vehicle_click: {"vehicle_id": 3, "vehicle_name": "Jeep Renegade", "ab_group": "A", "alta_margem": true, "timestamp": "2025-11-10T17:29:37.052487"}

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Locadora de Veículos</title>
+    <link rel="stylesheet" href="../static/style.css">
+</head>
+<body>
+    <header>
+        <div class="header-top">
+            <div class="header-contact">
+                <a href="tel:+5511999999999" class="contact-item phone">(11) 99999-9999</a>
+                <a href="https://wa.me/5511999999999" class="contact-item whatsapp">WhatsApp</a>
+                <a href="mailto:contato@autorentpro.com" class="contact-item email">contato@contato.com</a>
+            </div>
+        </div>
+        
+        <nav class="menu-superior">
+            <ul>
+                <li><a href="{{ url_for('index') }}" class="active">🏠 Início</a></li>
+                <li><a href="#">🚙 Seminovos</a></li>
+                <li><a href="#">📋 Por Assinatura</a></li>
+                <li><a href="{{ url_for('perfil') }}">🤖 IA Personalizada</a></li>
+                <li><a href="#">📞 Contato</a></li>
+            </ul>
+        </nav>
+        
+        <h1>Encontre o Veículo Perfeito para Você</h1>
+    </header>
+    
+    <div class="ab-indicator">Grupo: {{ ab_group }}</div>
+    
+    <main>
+        {% if ai_recommendations %}
+        <div class="ai-recommendations">
+            <h2>Recomendado Especialmente para Você</h2>
+            <p>Nossa IA analisou seu perfil e selecionou os veículos mais adequados às suas necessidades</p>
+            
+            <div class="ai-vehicle-grid">
+                {% for vehicle in ai_recommendations %}
+                <div class="ai-vehicle-card" onclick="window.location.href='/checkout/{{ vehicle.id }}'">
+                    <div class="ai-confidence-badge">{{ vehicle.confidence|round|int }}% match</div>
+                    <h3>{{ vehicle.nome }}</h3>
+                    <div class="price">R$ {{ "%.2f"|format(vehicle.valor) }}/dia</div>
+                    <p><strong>Categoria:</strong> {{ vehicle.categoria.title() }}</p>
+                    
+                    <div class="ai-why-recommended">
+                        🤖 <strong>Por que recomendamos:</strong><br>
+                        {% if vehicle.categoria == 'compactos' %}
+                        Ideal para economia e facilidade no trânsito urbano
+                        {% elif vehicle.categoria == 'suvs' %}
+                        Perfeito para famílias e viagens com mais bagagem
+                        {% elif vehicle.categoria == 'esportivos' %}
+                        Para quem busca performance e estilo único
+                        {% endif %}
+                    </div>
+                    
+                    <div style="text-align: center; margin-top: 15px;">
+                        <a href="{{ url_for('checkout', veiculo_id=vehicle.id) }}" class="btn-alugar" onclick="trackAIClick({{ vehicle.id }})">
+                            Ver Detalhes
+                        </a>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            
+            <div style="text-align: center; margin-top: 20px;">
+                <a href="{{ url_for('perfil') }}" class="btn-alugar" style="background: #667eea;">
+                    ⚙️ Ajustar Preferências IA
+                </a>
+            </div>
+        </div>
+        {% else %}
+        <div class="ai-recommendations">
+            <h2>🤖 Ative a IA Personalizada</h2>
+            <p>Configure seu perfil para receber recomendações personalizadas baseadas em Inteligência Artificial</p>
+            <div style="text-align: center; margin-top: 20px;">
+                <a href="{{ url_for('perfil') }}" class="btn-salvar-perfil" style="display: inline-block; width: auto;">
+                    Configurar IA Agora
+                </a>
+            </div>
+        </div>
+        {% endif %}
+
+        <h2>Categorias de Veículos</h2>
+        <div class="categorias">
+            {% for categoria in categorias %}
+                <a href="{{ url_for('ver_categoria', categoria_nome=categoria) }}" class="categoria-card">
+                    {{ categoria.capitalize() }}
+                </a>
+            {% endfor %}
+        </div>
+    </main>
+
+    <script>
+        function trackAIClick(vehicleId) {
+            fetch('/api/feedback', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    vehicle_id: vehicleId,
+                    interaction_type: 'ai_recommendation_click',
+                    rating: 4.0
+                })
+            });
+            
+            console.log('IA Click tracked:', vehicleId);
+        }
+    </script>
+</body>
+</html>
